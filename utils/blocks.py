@@ -3,7 +3,7 @@ from collections import Counter
 def chunk_blocks(data: bytes, block_size: int) -> list:
     return [data[i:i+block_size] for i in range(0, len(data), block_size)]
 
-def transpose_blocks(blocks, keysize: int) -> list:
+def transpose_blocks(blocks: list, keysize: int) -> list:
     cols = [[] for _ in range(keysize)]
     for block in blocks:
         for i in range(keysize):

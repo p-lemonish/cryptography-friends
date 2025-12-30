@@ -17,7 +17,7 @@ ENGLISH_LETTER_FREQUENCY = {
     '?': 0.5, "'": 0.5, '-': 0.5,
 }
 
-def hamming_distance(byte_str1, byte_str2):
+def hamming_distance(byte_str1: bytes, byte_str2: bytes):
     if len(byte_str1) != len(byte_str2):
         raise ValueError("Byte strings must be equal length")
     distance = 0
@@ -53,5 +53,5 @@ def find_key_size(ciphertext: bytes, min_size: int = 2, max_size: int = 41, top_
         dist_avg = sum(distances) / len(distances)
         normalized = dist_avg/keysize
         key_dist[keysize] = normalized
-    best = sorted(key_dist, key=key_dist.get)[:top_n]
+    best = sorted(key_dist, key=lambda k: key_dist[k])[:top_n]
     return best

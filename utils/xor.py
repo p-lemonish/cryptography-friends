@@ -1,4 +1,4 @@
-def xor_bytes(padded_plaintext, ciphertext: bytes) -> bytes:
+def xor_bytes(padded_plaintext: bytes, ciphertext: bytes) -> bytes:
     res = bytearray()
     for i in range(len(padded_plaintext)):
         res.append(padded_plaintext[i] ^ ciphertext[i])
