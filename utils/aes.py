@@ -59,7 +59,11 @@ def generate_random_aes_key(block_size: int = 16):
     return os.urandom(block_size)
 
 
-def encryption_oracle(inputBytes: bytes, block_size: int = 16) -> bytes:
+def encryption_oracle_spiked_input(inputBytes: bytes, block_size: int = 16) -> bytes:
+    """
+    Generates a random key for every call, spikes input with 5-10 random bytes
+    in front and in back. Encrypts in either ECB or CBC.
+    """
     spikedInput = (
         os.urandom(secrets.choice([5, 10]))
         + inputBytes
