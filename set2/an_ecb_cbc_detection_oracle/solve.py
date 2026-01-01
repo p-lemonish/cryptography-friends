@@ -1,4 +1,4 @@
-''' Source: https://cryptopals.com/sets/2/challenges/11
+"""Source: https://cryptopals.com/sets/2/challenges/11
 
 An ECB/CBC detection oracle
 
@@ -22,4 +22,14 @@ which to use.
 
 Detect the block cipher mode the function is using each time. You should end up
 with a piece of code that, pointed at a block box that might be encrypting ECB
-or CBC, tells you which one is happening. '''
+or CBC, tells you which one is happening."""
+
+from utils.aes import encryption_oracle
+from utils.blocks import has_duplicate_blocks
+
+enc_rand = encryption_oracle(b"A" * 16 * 4)
+print(enc_rand)
+if has_duplicate_blocks(enc_rand):
+    print("Hmm.. This was encrypted with: ECB")
+else:
+    print("Mmmh.. This was encrypted with: CBC")
